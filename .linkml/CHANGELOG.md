@@ -10,6 +10,10 @@ The `v0.0.0` tag is a baseline, not a release: it marks where versioning starts 
 
 - **The sidecar copies and the skills pin are at Knowledge Trust Ladder [v0.71.0](https://github.com/noelmcloughlin/knowledge-trust-ladder/compare/v0.66.0...v0.71.0).** The sync also brings the release's workflows, which a scheduled sync holds for a person.
 
+### Fixed
+
+- **An upstream-watch report too long for an issue is cut below GitHub's limit, and the whole report goes on the run's summary page.**
+
 ## [0.3.2] - 2026-11-16
 
 ### Fixed
