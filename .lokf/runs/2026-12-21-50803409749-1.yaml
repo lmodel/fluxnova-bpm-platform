@@ -1,0 +1,17 @@
+id: 50803409749-1
+workflow: knowledge-librarian
+trigger: schedule
+started_at: '2026-12-21T12:44:35Z'
+ended_at: '2026-12-21T12:45:47Z'
+commit: 1286b7c8921d85fea3b388a6c6d5bcf9d1e35524
+work_list: sha256:6be6abedabe08d9a38318b95f0525a904ba5fbf863e6c70a951c4652f2763a99
+agents:
+- role: skill
+  name: ktl-librarian
+  version: 0.77.0
+- role: harness
+  name: npx -y @anthropic-ai/claude-code@2.1.281 --permission-mode dontAsk --allowedTools
+    Read,Edit(/.lokf/patch.yaml),Bash(git:*),Bash(uv:*),Bash(uvx:*),Bash(just:*),Bash(bash:*)
+agent_exit: 1
+outcome: agent_failed
+url: https://github.com/lmodel/fluxnova-bpm-platform/actions/runs/50803409749/attempts/1
