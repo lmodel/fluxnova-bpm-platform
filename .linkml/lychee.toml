@@ -38,6 +38,11 @@ exclude = [
   # retry. It answers elsewhere in about 14 seconds, close to lychee's
   # 20-second timeout. Drop this if CI reaches it again.
   '^https://doi\.org/10\.5281/zenodo\.',
+  # The README's badge images. Both services often time out for a CI runner
+  # on every retry while answering elsewhere. Drop this if CI reaches them
+  # reliably again.
+  '^https://img\.shields\.io/',
+  '^https://api\.scorecard\.dev/',
 ]
 
 # knowledge_bundle is a symlink to .lokf/knowledge (the Obsidian vault entry
