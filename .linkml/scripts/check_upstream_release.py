@@ -21,10 +21,12 @@ file on the default branch differs from the release's, and the default branch ha
 past the merged commit, so a merge of FINOS's tree is due.
 
 The script reads only GitHub's API and compares git object hashes, so it downloads no
-file. It prints a Markdown report and exits 1 on any failing check, or when a check could
-not finish. Text a server chose is quoted as code on one line in the report, so the issue
-the workflow opens from it cannot mention anyone. A redirect is followed only to an https
-address on api.github.com. Set ``GITHUB_TOKEN`` to raise the API's rate limit. Usage::
+file. It prints a Markdown report and exits 1 on any failing check, or when an answer is
+too large or of another shape. It exits 2 when nothing else needs a person but a source
+did not answer, as on a 403, a 503 or a timeout. Text a server chose is quoted as code on
+one line in the report, so the issue the workflow opens from it cannot mention anyone. A
+redirect is followed only to an https address on api.github.com. Set ``GITHUB_TOKEN`` to
+raise the API's rate limit. Usage::
 
     python scripts/check_upstream_release.py [--report FILE]
 """
@@ -275,6 +277,21 @@ CHECKS = (
 )
 
 
+def _unanswered(err: BaseException) -> bool:
+    """Whether a source did not answer: it refused, was busy or broke off.
+
+    A file that is gone, a refused redirect and an answer of another shape say
+    something about the source, so they need a person at once.
+    """
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code in (403, 408, 429) or err.code >= 500
+    if isinstance(err, urllib.error.URLError):
+        return isinstance(err.reason, OSError)
+    return isinstance(
+        err, (ConnectionError, TimeoutError, EOFError, http.client.HTTPException)
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -285,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
         f"- Pinned edition: {EDITION['label']}, {EDITION['repository']} at "
         f"{EDITION['tag']}; FINOS's tree at {FINOS_COMMIT[:7]}."
     ]
-    attention = False
+    attention = unanswered = False
     for label, check in CHECKS:
         try:
             found, needs = check()
@@ -300,14 +317,17 @@ def main(argv: list[str] | None = None) -> int:
             ValueError,
         ) as err:
             found = [f"- **The {label} check could not finish: {_code(err)}.**"]
-            needs = True
+            needs = not _unanswered(err)
+            unanswered = unanswered or not needs
         lines += found
         attention = attention or needs
     text = "\n".join(lines) + "\n"
     print(text, end="")
     if args.report:
         args.report.write_text(text, encoding="utf-8")
-    return 1 if attention else 0
+    if attention:
+        return 1
+    return 2 if unanswered else 0
 
 
 if __name__ == "__main__":
