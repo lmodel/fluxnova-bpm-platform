@@ -187,7 +187,7 @@ def test_a_newer_finos_tree_is_for_information_only(watch, capsys):
 @pytest.mark.parametrize(
     "error",
     [
-        urllib.error.URLError("refused"),
+        urllib.error.URLError(OSError("refused")),
         http.client.IncompleteRead(b""),
         ValueError("a redirect leads off api.github.com"),
     ],
@@ -196,7 +196,7 @@ def test_a_failed_check_is_reported(watch, capsys, error):
     answers = _answers(watch)
     answers[f"/{REPO}/tags?per_page=100"] = error
     code, report = _run(watch, answers, capsys)
-    assert code == 1
+    assert code == (2 if watch._unanswered(error) else 1)
     assert "The tags check could not finish" in report
 
 
@@ -215,3 +215,24 @@ def test_the_report_is_written_to_a_file(watch, capsys, tmp_path):
     code, report = _run(watch, _answers(watch), capsys, ["--report", str(out)])
     assert code == 0
     assert out.read_text(encoding="utf-8") == report
+
+
+@pytest.mark.parametrize(
+    ("err", "unanswered"),
+    [
+        (urllib.error.HTTPError("https://x.example", 403, "no", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 429, "wait", None, None), True),
+        (urllib.error.HTTPError("https://x.example", 503, "busy", None, None), True),
+        (urllib.error.URLError(ConnectionRefusedError()), True),
+        (TimeoutError(), True),
+        (http.client.IncompleteRead(b""), True),
+        (urllib.error.HTTPError("https://x.example", 404, "gone", None, None), False),
+        (urllib.error.HTTPError("https://x.example", 302, "moved", None, None), False),
+        (urllib.error.URLError("refused a redirect"), False),
+        (ValueError("another shape"), False),
+        (FileNotFoundError("a pinned copy"), False),
+    ],
+)
+def test_which_failures_mean_no_answer(watch, err, unanswered):
+    """Only a source that refuses, is busy or breaks off did not answer."""
+    assert watch._unanswered(err) is unanswered

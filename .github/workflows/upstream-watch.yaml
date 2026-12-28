@@ -5,6 +5,8 @@ name: Upstream watch
 # Nothing in a pull request can change them, so it runs on a schedule. A
 # failing check fails the run and opens an issue, or comments on the one
 # already open, so the finding does not depend on anyone reading the run log.
+# A run that passes closes the issue. A source that does not answer fails the
+# run only when it did not answer the week before either.
 on:  # yamllint disable-line rule:truthy
   schedule:
     - cron: "0 7 * * 1"  # Mondays at 07:00 UTC, after the knowledge workflows.
@@ -23,7 +25,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
-      issues: write  # open or update the finding's issue
+      issues: write  # open, update or close the finding's issue
+      actions: read  # read whether last week's sources answered
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
@@ -41,11 +44,19 @@ jobs:
         id: check
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 .linkml/scripts/check_upstream_release.py --report "$RUNNER_TEMP/report.md"
+        run: |
+          code=0
+          python3 .linkml/scripts/check_upstream_release.py --report "$RUNNER_TEMP/report.md" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
 
-      - name: Open or update the issue
-        if: failure() && steps.check.outcome == 'failure'
+      # Next week's run looks for this step, by its name.
+      - name: Note that a source did not answer
+        if: steps.check.outputs.code == '2'
+        run: echo "::warning::A source did not answer, so this run could not check it."
+
+      - name: Open, update or close the issue
         env:
+          CODE: ${{ steps.check.outputs.code }}
           GH_TOKEN: ${{ github.token }}
           TITLE: "Upstream watch: Fluxnova or FINOS's tree has changed"
         run: .github/scripts/report-issue.sh
