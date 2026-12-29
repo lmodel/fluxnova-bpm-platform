@@ -13,8 +13,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T03:39:33Z"
-  revision: 54829095f843d855f073c1145c951256759ecf19
+  revision: "54829095f843d855f073c1145c951256759ecf19"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Neighbour adapt copies

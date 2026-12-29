@@ -59,5 +59,5 @@ A [LOKF](https://lokf.nolan-nichols.com) knowledge base for fluxnova-bpm-platfor
 
 * [Build and test (main.yaml)](workflows/main.md) - The test workflow: on each pull request and push to main it installs from `.linkml/uv.lock`, runs `just test` on Python 3.10 to 3.14, and lints and checks the schema and the adapt copy on 3.13.
 * [Lint and docs (lint-and-docs.yaml)](workflows/lint-and-docs.md) - Static checks of the shell scripts, workflows and prose this project adds beside FINOS's tree: ShellCheck, actionlint, markdownlint, lychee and codespell, never over FINOS's files.
-* [Upstream watch (upstream-watch.yaml)](workflows/upstream-watch.md) - The weekly check of FINOS's tags, the files the converters read and FINOS's main branch, which opens or updates an issue when a check fails.
+* [Upstream watch (upstream-watch.yaml)](workflows/upstream-watch.md) - The weekly check of FINOS's tags, the files the converters read and FINOS's main branch, which opens or comments on an issue when a check fails, closes it when a run passes, and tolerates one week a source does not answer.
 * [Semantic release (semantic-release.yml)](workflows/semantic-release.md) - The release workflow: on a push to main it computes the next version from conventional commits, promotes the changelog's Unreleased section, tags and publishes the release, and dispatches the knowledge release.

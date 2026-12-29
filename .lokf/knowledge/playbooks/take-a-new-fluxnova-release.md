@@ -15,8 +15,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T03:39:33Z"
-  revision: e7b2e597d0d2a19b6693c17bb563ed3622797808
+  revision: "e7b2e597d0d2a19b6693c17bb563ed3622797808"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Take a new Fluxnova release or FINOS tree

@@ -1,5 +1,12 @@
 # Change Log
 
+## 2026-12-29
+
+* **Changed**: the workflow now tolerates one unanswered week before failing, and closes the issue once a run passes, since a28171e882.
+* **Changed**: linked the security policy to the four workflows its own permissions table names and describes.
+* **Changed**: linked the documentation site to the schema dataset whose generated pages it serves.
+* **Changed**: linked the licence policy to the schema and the two upstream specifications NOTICE licenses.
+
 ## 2026-11-15
 
 * **Changed**: sources and text follow the move of `.github/release` to `.release`.

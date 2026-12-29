@@ -14,8 +14,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T03:39:33Z"
-  revision: 14c2dcf52e78d93ebfd58d6aee9b4fe37a7b2b01
+  revision: "14c2dcf52e78d93ebfd58d6aee9b4fe37a7b2b01"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Fluxnova BPM Platform 3.1.1 (FINOS)

@@ -11,8 +11,10 @@ sources:
     title: the site's address, title and redirects
 generated:
   by: process:ktl-librarian
-  at: "2026-11-15T03:29:18Z"
+  at: "2026-12-29T13:48:58Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/datasets/fluxnova-linkml-schema
 ---
 
 # Documentation site

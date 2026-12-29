@@ -19,8 +19,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T15:07:04Z"
-  revision: d890a1df1ffbe12d3884281a231c922d4f73fad2
+  revision: "d890a1df1ffbe12d3884281a231c922d4f73fad2"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # BPMN modules
