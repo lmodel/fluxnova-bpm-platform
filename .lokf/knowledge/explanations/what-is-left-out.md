@@ -17,8 +17,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T11:20:19Z"
-  revision: 5ed3c6a8c1320d688a6f21040b5678fc5cbc4fdc
+  revision: "5ed3c6a8c1320d688a6f21040b5678fc5cbc4fdc"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # What the schema leaves out

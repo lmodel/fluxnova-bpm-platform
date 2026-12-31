@@ -16,8 +16,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T03:39:33Z"
-  revision: 1797b282710e663bc55b039da4111f93e86ef90f
+  revision: "1797b282710e663bc55b039da4111f93e86ef90f"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Generated artefacts

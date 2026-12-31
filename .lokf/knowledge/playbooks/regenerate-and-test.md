@@ -14,11 +14,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T03:39:33Z"
-  revision: 4177d96ded401e6b64cea8fbfefd580de97113ed
+  revision: "4177d96ded401e6b64cea8fbfefd580de97113ed"
 status: draft
 verified:
   - by: process:ktl-librarian
-    at: "2026-11-07T03:43:36Z"
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Regenerate the schema and run the tests

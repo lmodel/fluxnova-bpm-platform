@@ -10,9 +10,13 @@ sources:
     resource: .github/SECURITY.md
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T03:39:33Z"
-  revision: e7b2e597d0d2a19b6693c17bb563ed3622797808
+  at: "2026-12-29T13:48:58Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/workflows/main
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/workflows/lint-and-docs
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/workflows/semantic-release
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/workflows/upstream-watch
 ---
 
 # Security policy

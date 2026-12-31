@@ -10,9 +10,12 @@ sources:
     resource: .linkml/NOTICE
 generated:
   by: process:ktl-librarian
-  at: "2026-11-07T15:07:04Z"
-  revision: d890a1df1ffbe12d3884281a231c922d4f73fad2
+  at: "2026-12-29T13:48:58Z"
 status: draft
+about:
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/datasets/fluxnova-linkml-schema
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/references/finos-fluxnova-bpm-platform
+  - https://w3id.org/lmodel/fluxnova-bpm-platform/knowledge/references/bpmn-2
 ---
 
 # Licence and attribution

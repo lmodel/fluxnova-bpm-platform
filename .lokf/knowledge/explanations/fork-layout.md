@@ -19,8 +19,11 @@ sources:
 generated:
   by: process:ktl-librarian
   at: "2026-11-07T04:06:15Z"
-  revision: f866185a5475c834dc11113919465cf9bed6f3de
+  revision: "f866185a5475c834dc11113919465cf9bed6f3de"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # How the fork is laid out

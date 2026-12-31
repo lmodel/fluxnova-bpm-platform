@@ -222,6 +222,9 @@ generated:
   by: process:ktl-librarian
   at: "2026-11-15T21:01:44Z"
 status: draft
+verified:
+  - by: process:ktl-librarian
+    at: "2026-12-29T13:48:58Z"
 ---
 
 # Knowledge sources map
